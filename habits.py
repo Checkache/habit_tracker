@@ -1,4 +1,5 @@
 import sqlite3
+import sys
 import os
 import calendar
 from datetime import date, datetime
@@ -7,6 +8,15 @@ from tkinter import ttk, messagebox, simpledialog
 
 
 DB_NAME = "habits.db"
+
+
+def resource_path(relative_path: str) -> str:
+    """Получить путь к файлу, работает и для .exe."""
+    try:
+        base_path = sys._MEIPASS  # type: ignore[attr-defined]
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
 
 
 class HabitTrackerApp:
@@ -24,8 +34,7 @@ class HabitTrackerApp:
 
     # ---------- База данных ----------
     def _init_db(self) -> sqlite3.Connection:
-        db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), DB_NAME)
-        conn = sqlite3.connect(db_path)
+        conn = sqlite3.connect(resource_path(DB_NAME))
         cur = conn.cursor()
         cur.execute(
             """
